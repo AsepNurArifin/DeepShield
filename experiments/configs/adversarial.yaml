@@ -1,0 +1,37 @@
+model:
+  backbone: efficientnet-b4
+  transformer_dim: 768
+  num_heads: 12
+  num_layers: 6
+  dropout: 0.3
+  frequency_analysis: true
+  temporal_model: vit
+  ensemble: true
+
+training:
+  batch_size: 16
+  learning_rate: 0.00002
+  num_epochs: 80
+  weight_decay: 0.0001
+  mixed_precision: "16-mixed"
+  gradient_clip: 0.5
+  warmup_epochs: 10
+
+adversarial:
+  method: pgd
+  epsilon: 8.0
+  alpha: 2.0
+  steps: 7
+  attack_probability: 0.5
+  random_start: true
+
+dataset:
+  name: FaceForensics++ + Celeb-DF + DFDC
+  image_size: 224
+  max_frames: 300
+  augmentation:
+    aggressive: true
+
+evaluation:
+  adversarial_target: 0.80
+  cross_dataset_target: 0.85

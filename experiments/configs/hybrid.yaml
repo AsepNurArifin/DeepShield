@@ -1,0 +1,37 @@
+model:
+  backbone: efficientnet-b4
+  transformer_dim: 768
+  num_heads: 12
+  num_layers: 6
+  dropout: 0.2
+  frequency_analysis: true
+  temporal_model: vit
+
+training:
+  batch_size: 24
+  learning_rate: 0.00005
+  num_epochs: 50
+  weight_decay: 0.00005
+  mixed_precision: "16-mixed"
+  gradient_clip: 1.0
+  warmup_epochs: 5
+  cosine_annealing: true
+
+dataset:
+  name: FaceForensics++ + Celeb-DF
+  split:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  image_size: 224
+  max_frames: 300
+  augmentation:
+    random_horizontal_flip: true
+    random_rotation: 15
+    color_jitter: 0.1
+    gaussian_blur: true
+
+evaluation:
+  target_auc: 0.98
+  cross_dataset_target: 0.85
+  compression_target: 0.90

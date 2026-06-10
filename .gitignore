@@ -1,0 +1,145 @@
+# ====================
+# SECRETS & CREDENTIALS
+# ====================
+.env
+.env.local
+.env.production
+.env.development
+*.key
+*.pem
+*.cert
+credentials.json
+service-account.json
+firebase-key.json
+
+# ====================
+# API KEYS & TOKENS
+# ====================
+wandb_*.key
+wandb/**/wandb-*.json
+*.token
+*.secret
+config/api_keys.py
+config/secrets.py
+
+# ====================
+# LARGE MODEL WEIGHTS (~GB)
+# ====================
+models/weights/
+models/**/*.pth
+models/**/*.pt
+models/**/*.ckpt
+models/**/*.bin
+models/**/*.onnx
+*.h5
+*.hdf5
+*.safetensors
+
+# ====================
+# DATASETS (bisa berisi data pribadi/copyright)
+# ====================
+data/FaceForensics++/
+data/Celeb-DF/
+data/DFDC/
+data/ASVspoof/
+data/FakeSV/
+data/raw/
+data/processed/
+data/**/*.mp4
+data/**/*.avi
+data/**/*.mov
+data/**/*.wav
+data/**/*.mp3
+!data/**/*.md
+
+# ====================
+# VIRTUAL ENVIRONMENT
+# ====================
+.venv/
+venv/
+env/
+virtualenv/
+*.egg-info/
+*.egg
+dist/
+build/
+
+# ====================
+# LOGS & DATABASES
+# ====================
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# ====================
+# MLOps / EXPERIMENT TRACKING
+# ====================
+mlruns/
+mlflow/
+wandb/
+.dvc/
+.dvc/cache/
+.dvc/tmp/
+
+# ====================
+# UPLOADS & TEMP
+# ====================
+uploads/
+tmp/
+temp/
+*.swp
+*.swo
+*~
+
+# ====================
+# IDE & OS
+# ====================
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.bak
+
+# ====================
+# PYTHON CACHE
+# ====================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.pyc
+.coverage
+coverage/
+htmlcov/
+.pytest_cache/
+
+# ====================
+# JUPYTER CHECKPOINTS
+# ====================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ====================
+# DOCKER (opsional, untuk file build)
+# ====================
+.docker/
+docker-compose.override.yml
+docker-compose.prod.yml
+
+# ====================
+# DEPLOYMENT CONFIGS (jangan publish)
+# ====================
+*.kubeconfig
+kubeconfig*
+terraform.tfstate*
+*.pem
+*.env
+service_account.json
+gcp-key.json
+aws-credentials.ini
